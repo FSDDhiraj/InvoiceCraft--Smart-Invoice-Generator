@@ -1,0 +1,332 @@
+/* ============================================================
+   InvoiceCraft - Animations & Scroll Reveal
+   ============================================================ */
+
+/* ── Floating animation ───────────────────────────────────── */
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  33%       { transform: translateY(-12px) rotate(1deg); }
+  66%       { transform: translateY(-6px) rotate(-0.5deg); }
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-18px); }
+}
+
+@keyframes floatX {
+  0%, 100% { transform: translateX(0) translateY(0); }
+  25%       { transform: translateX(8px) translateY(-6px); }
+  75%       { transform: translateX(-6px) translateY(4px); }
+}
+
+/* ── Pulse & Glow ─────────────────────────────────────────── */
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px rgba(99,102,241,0.2); }
+  50%       { box-shadow: 0 0 40px rgba(99,102,241,0.4), 0 0 80px rgba(99,102,241,0.15); }
+}
+
+@keyframes pulse-dot {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50%       { transform: scale(1.5); opacity: 0.7; }
+}
+
+/* ── Gradient Shift ───────────────────────────────────────── */
+@keyframes gradientShift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ── Spin ─────────────────────────────────────────────────── */
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ── Fade & Slide ─────────────────────────────────────────── */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInLeft {
+  from { opacity: 0; transform: translateX(-24px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes fadeInRight {
+  from { opacity: 0; transform: translateX(24px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.92); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+/* ── Toast ────────────────────────────────────────────────── */
+@keyframes toastSlideIn {
+  from { opacity: 0; transform: translateX(calc(100% + 24px)); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes toastSlideOut {
+  from { opacity: 1; transform: translateX(0); }
+  to   { opacity: 0; transform: translateX(calc(100% + 24px)); }
+}
+
+/* ── Number count ─────────────────────────────────────────── */
+@keyframes countUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Scroll Reveal Classes ────────────────────────────────── */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity var(--duration-slower) var(--ease-out),
+              transform var(--duration-slower) var(--ease-out);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-28px);
+  transition: opacity var(--duration-slower) var(--ease-out),
+              transform var(--duration-slower) var(--ease-out);
+}
+.reveal-left.visible { opacity: 1; transform: translateX(0); }
+
+.reveal-right {
+  opacity: 0;
+  transform: translateX(28px);
+  transition: opacity var(--duration-slower) var(--ease-out),
+              transform var(--duration-slower) var(--ease-out);
+}
+.reveal-right.visible { opacity: 1; transform: translateX(0); }
+
+.reveal-scale {
+  opacity: 0;
+  transform: scale(0.94);
+  transition: opacity var(--duration-slower) var(--ease-out),
+              transform var(--duration-slower) var(--ease-out);
+}
+.reveal-scale.visible { opacity: 1; transform: scale(1); }
+
+/* ── Stagger delays ───────────────────────────────────────── */
+.delay-100  { transition-delay: 100ms; }
+.delay-200  { transition-delay: 200ms; }
+.delay-300  { transition-delay: 300ms; }
+.delay-400  { transition-delay: 400ms; }
+.delay-500  { transition-delay: 500ms; }
+.delay-600  { transition-delay: 600ms; }
+
+/* ── Floating elements ────────────────────────────────────── */
+.float-1 { animation: float 6s ease-in-out infinite; }
+.float-2 { animation: float 8s ease-in-out infinite 1.5s; }
+.float-3 { animation: floatSlow 7s ease-in-out infinite 0.5s; }
+.float-x { animation: floatX 9s ease-in-out infinite; }
+
+/* ── Spin loader ──────────────────────────────────────────── */
+.spinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid rgba(255,255,255,0.3);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+/* ── Modal ────────────────────────────────────────────────── */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15,23,42,0.5);
+  backdrop-filter: blur(8px);
+  z-index: var(--z-modal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--duration-normal) var(--ease-in-out);
+}
+
+.modal-overlay.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal-box {
+  background: var(--surface-1);
+  border: 1px solid var(--border-1);
+  border-radius: var(--radius-2xl);
+  padding: var(--space-8);
+  max-width: 480px;
+  width: 100%;
+  box-shadow: var(--shadow-2xl);
+  transform: scale(0.92) translateY(12px);
+  transition: transform var(--duration-normal) var(--ease-spring);
+}
+
+.modal-overlay.open .modal-box {
+  transform: scale(1) translateY(0);
+}
+
+/* ── Toast Container ──────────────────────────────────────── */
+#toast-container {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: var(--z-toast);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  pointer-events: none;
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 14px 18px;
+  background: var(--surface-1);
+  border: 1px solid var(--border-1);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-xl);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--text-primary);
+  min-width: 280px;
+  max-width: 380px;
+  pointer-events: auto;
+  animation: toastSlideIn var(--duration-normal) var(--ease-out) forwards;
+  cursor: pointer;
+}
+
+.toast.hide {
+  animation: toastSlideOut var(--duration-normal) var(--ease-in-out) forwards;
+}
+
+.toast-icon {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 11px;
+}
+
+.toast-success .toast-icon { background: rgba(16,185,129,0.15); color: #059669; }
+.toast-error   .toast-icon { background: rgba(239,68,68,0.15);  color: #dc2626; }
+.toast-warning .toast-icon { background: rgba(245,158,11,0.15); color: #d97706; }
+.toast-info    .toast-icon { background: rgba(99,102,241,0.15); color: var(--brand-600); }
+
+.toast-left-bar {
+  width: 3px;
+  height: 32px;
+  border-radius: var(--radius-full);
+  flex-shrink: 0;
+  margin-right: -4px;
+}
+.toast-success .toast-left-bar { background: var(--accent-green); }
+.toast-error   .toast-left-bar { background: var(--accent-red); }
+.toast-warning .toast-left-bar { background: var(--accent-amber); }
+.toast-info    .toast-left-bar { background: var(--brand-500); }
+
+/* ── Spin Icon (loading state) ────────────────────────────── */
+.spin-icon {
+  animation: spin 0.8s linear infinite;
+  display: inline-block;
+}
+
+/* ── Reduced blur for performance ─────────────────────────── */
+/* Use smaller blur values — backdrop-filter is GPU-expensive */
+.navbar.scrolled {
+  backdrop-filter: blur(16px) saturate(1.6);
+  -webkit-backdrop-filter: blur(16px) saturate(1.6);
+}
+.mobile-menu {
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+/* ── Print Styles ─────────────────────────────────────────── */
+@media print {
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Hide all non-invoice UI */
+  .sidebar,
+  .sidebar-collapse-btn,
+  .top-navbar,
+  .form-panel,
+  .preview-toolbar,
+  #toast-container,
+  .navbar,
+  .mobile-menu,
+  .footer,
+  .btn,
+  button {
+    display: none !important;
+  }
+
+  /* Reset layout for print */
+  body {
+    overflow: visible !important;
+    background: #fff !important;
+  }
+
+  .app-layout {
+    display: block !important;
+  }
+
+  .main-area {
+    margin-left: 0 !important;
+  }
+
+  .builder-layout {
+    display: block !important;
+  }
+
+  .preview-panel {
+    padding: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+    background: #fff !important;
+    align-items: stretch !important;
+  }
+
+  .invoice-doc {
+    box-shadow: none !important;
+    max-width: 100% !important;
+    border-radius: 0 !important;
+    width: 100% !important;
+    page-break-inside: avoid;
+  }
+
+  .invoice-doc-body {
+    background: #fff !important;
+  }
+
+  .invoice-doc-header {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+

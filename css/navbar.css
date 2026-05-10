@@ -1,0 +1,151 @@
+/* ============================================================
+   InvoiceCraft - Glassmorphism Navbar
+   ============================================================ */
+
+.navbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: var(--navbar-height);
+  z-index: var(--z-sticky);
+  display: flex;
+  align-items: center;
+  padding-inline: var(--space-6);
+  transition: all var(--duration-normal) var(--ease-in-out);
+}
+
+.navbar-inner {
+  max-width: var(--container-xl);
+  width: 100%;
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.navbar.scrolled {
+  background: var(--surface-glass);
+  backdrop-filter: blur(24px) saturate(1.8);
+  -webkit-backdrop-filter: blur(24px) saturate(1.8);
+  border-bottom: 1px solid var(--border-glass);
+  box-shadow: var(--shadow-sm);
+}
+
+.navbar-logo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.navbar-logo-mark {
+  width: 34px; height: 34px;
+  background: var(--gradient-brand);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-brand);
+}
+
+.navbar-logo-text {
+  font-size: var(--text-lg);
+  font-weight: 800;
+  color: var(--text-primary);
+  letter-spacing: -0.03em;
+}
+.navbar-logo-text span { color: var(--brand-500); }
+
+.navbar-links {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin-left: var(--space-4);
+  flex: 1;
+}
+
+.nav-link {
+  padding: 6px 14px;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--text-secondary);
+  border-radius: var(--radius-lg);
+  text-decoration: none;
+  transition: all var(--duration-fast) var(--ease-in-out);
+  white-space: nowrap;
+}
+.nav-link:hover { color: var(--text-primary); background: var(--surface-3); }
+.nav-link.active { color: var(--brand-600); background: var(--brand-50); font-weight: 600; }
+[data-theme="dark"] .nav-link.active { color: var(--brand-300); background: rgba(99,102,241,0.12); }
+
+.navbar-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-left: auto;
+}
+
+.theme-btn {
+  width: 38px; height: 38px;
+  border-radius: var(--radius-lg);
+  background: var(--surface-3);
+  border: 1px solid var(--border-1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--text-secondary);
+  transition: all var(--duration-fast) var(--ease-in-out);
+}
+.theme-btn:hover { background: var(--surface-2); color: var(--text-primary); transform: rotate(15deg); }
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  width: 38px; height: 38px;
+  border-radius: var(--radius-lg);
+  background: var(--surface-3);
+  border: 1px solid var(--border-1);
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.hamburger-line {
+  width: 18px; height: 2px;
+  background: var(--text-secondary);
+  border-radius: 2px;
+  transition: all var(--duration-normal) var(--ease-in-out);
+  display: block;
+}
+.hamburger.open .hamburger-line:nth-child(1) { transform: rotate(45deg) translate(5px,5px); }
+.hamburger.open .hamburger-line:nth-child(2) { opacity: 0; transform: scaleX(0); }
+.hamburger.open .hamburger-line:nth-child(3) { transform: rotate(-45deg) translate(5px,-5px); }
+
+.mobile-menu {
+  position: fixed;
+  top: var(--navbar-height); left: 0; right: 0;
+  background: var(--surface-glass);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-bottom: 1px solid var(--border-glass);
+  padding: var(--space-4) var(--space-6);
+  display: none;
+  flex-direction: column;
+  gap: var(--space-2);
+  z-index: calc(var(--z-sticky) - 1);
+  box-shadow: var(--shadow-lg);
+  animation: fadeInDown var(--duration-normal) var(--ease-out);
+}
+.mobile-menu.open { display: flex; }
+.mobile-menu .nav-link { padding: 12px 16px; display: block; }
+
+@media (max-width: 768px) {
+  .navbar-links { display: none; }
+  .hamburger { display: flex; }
+  .navbar-actions .btn-outline { display: none; }
+}
+@media (max-width: 480px) {
+  .navbar-actions .btn-primary { display: none; }
+}

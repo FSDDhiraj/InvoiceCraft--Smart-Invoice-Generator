@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <title>Invoice Builder — InvoiceCraft</title>
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/reset.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/invoice.css" />
+</head>
+<body>
+
+<div class="app-layout">
+
+  <!-- Sidebar (same as dashboard) -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo-mark">
+        <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="white" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+      </div>
+      <span class="sidebar-logo-text">Invoice<span>Craft</span></span>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="sidebar-section-label">Main</div>
+      <a href="dashboard.html" class="sidebar-link">
+        <span class="sidebar-icon">📊</span>
+        <span class="sidebar-link-text">Dashboard</span>
+      </a>
+      <a href="invoice-builder.html" class="sidebar-link active">
+        <span class="sidebar-icon">➕</span>
+        <span class="sidebar-link-text">New Invoice</span>
+      </a>
+      <a href="#" class="sidebar-link">
+        <span class="sidebar-icon">📋</span>
+        <span class="sidebar-link-text">Invoices</span>
+      </a>
+      <a href="#" class="sidebar-link">
+        <span class="sidebar-icon">👥</span>
+        <span class="sidebar-link-text">Clients</span>
+      </a>
+      <div class="sidebar-section-label">Finance</div>
+      <a href="#" class="sidebar-link">
+        <span class="sidebar-icon">💰</span>
+        <span class="sidebar-link-text">Payments</span>
+      </a>
+      <a href="#" class="sidebar-link">
+        <span class="sidebar-icon">📈</span>
+        <span class="sidebar-link-text">Reports</span>
+      </a>
+      <div class="sidebar-section-label">Account</div>
+      <a href="#" class="sidebar-link">
+        <span class="sidebar-icon">⚙️</span>
+        <span class="sidebar-link-text">Settings</span>
+      </a>
+      <a href="index.html" class="sidebar-link">
+        <span class="sidebar-icon">🏠</span>
+        <span class="sidebar-link-text">Landing Page</span>
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="avatar">D</div>
+      <div class="sidebar-user-info">
+        <div class="sidebar-user-name">Dhiraj S.</div>
+        <div class="sidebar-user-role">Pro Plan</div>
+      </div>
+    </div>
+  </aside>
+
+  <button class="sidebar-collapse-btn" id="sidebar-collapse-btn" title="Toggle sidebar" aria-label="Toggle sidebar">
+    <svg class="collapse-arrow" width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+  </button>
+
+  <div class="main-area" id="main-area">
+
+    <!-- Top Navbar -->
+    <div class="top-navbar">
+      <span class="top-navbar-title">Invoice Builder</span>
+      <div style="margin-left:auto;display:flex;gap:12px;align-items:center">
+        <button class="theme-btn" title="Toggle theme">
+          <svg class="icon-sun" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path stroke-linecap="round" d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+          <svg class="icon-moon" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+        </button>
+        <div class="avatar">D</div>
+      </div>
+    </div>
+
+    <!-- Builder Layout -->
+    <div class="builder-layout">
+
+      <!-- ── FORM PANEL ──────────────────────────────────── -->
+      <div class="form-panel">
+
+        <!-- Business Info -->
+        <div class="form-section">
+          <div class="form-section-title">
+            <span class="form-section-title-icon">🏢</span>
+            Your Business
+          </div>
+          <div class="form-grid-2">
+            <div class="input-group">
+              <label class="input-label">Business Name</label>
+              <input class="input" id="biz-name" type="text" placeholder="Acme Studio" />
+            </div>
+            <div class="input-group">
+              <label class="input-label">Email</label>
+              <input class="input" id="biz-email" type="email" placeholder="hello@acme.com" />
+            </div>
+          </div>
+          <div class="form-grid-2" style="margin-top:var(--space-4)">
+            <div class="input-group">
+              <label class="input-label">Phone</label>
+              <input class="input" id="biz-phone" type="tel" placeholder="+1 555 000 0000" />
+            </div>
+            <div class="input-group">
+              <label class="input-label">Address</label>
+              <input class="input" id="biz-address" type="text" placeholder="123 Main St, New York" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Client Info -->
+        <div class="form-section">
+          <div class="form-section-title">
+            <span class="form-section-title-icon">👤</span>
+            Bill To (Client)
+          </div>
+          <div class="form-grid-2">
+            <div class="input-group">
+              <label class="input-label">Client Name</label>
+              <input class="input" id="client-name" type="text" placeholder="TechStart Inc." />
+            </div>
+            <div class="input-group">
+              <label class="input-label">Client Email</label>
+              <input class="input" id="client-email" type="email" placeholder="billing@techstart.com" />
+            </div>
+          </div>
+          <div class="input-group" style="margin-top:var(--space-4)">
+            <label class="input-label">Client Address</label>
+            <input class="input" id="client-address" type="text" placeholder="456 Tech Ave, San Francisco, CA" />
+          </div>
+        </div>
+
+        <!-- Invoice Meta -->
+        <div class="form-section">
+          <div class="form-section-title">
+            <span class="form-section-title-icon">📋</span>
+            Invoice Details
+          </div>
+          <div class="form-grid-3">
+            <div class="input-group">
+              <label class="input-label">Invoice #</label>
+              <input class="input" id="inv-number" type="text" placeholder="INV-0001" />
+            </div>
+            <div class="input-group">
+              <label class="input-label">Issue Date</label>
+              <input class="input" id="inv-date" type="date" />
+            </div>
+            <div class="input-group">
+              <label class="input-label">Due Date</label>
+              <input class="input" id="inv-due" type="date" />
+            </div>
+          </div>
+          <div class="form-grid-2" style="margin-top:var(--space-4)">
+            <div class="input-group">
+              <label class="input-label">Currency</label>
+              <select class="select" id="currency-select">
+                <option value="USD">🇺🇸 USD — US Dollar</option>
+                <option value="EUR">🇪🇺 EUR — Euro</option>
+                <option value="GBP">🇬🇧 GBP — British Pound</option>
+                <option value="INR">🇮🇳 INR — Indian Rupee</option>
+                <option value="AED">🇦🇪 AED — UAE Dirham</option>
+                <option value="CAD">🇨🇦 CAD — Canadian Dollar</option>
+                <option value="AUD">🇦🇺 AUD — Australian Dollar</option>
+              </select>
+            </div>
+            <div class="input-group">
+              <label class="input-label">Payment Status</label>
+              <select class="select" id="status-select">
+                <option value="draft">📝 Draft</option>
+                <option value="pending">⏳ Pending</option>
+                <option value="paid">✅ Paid</option>
+                <option value="overdue">🔴 Overdue</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Line Items -->
+        <div class="form-section">
+          <div class="form-section-title">
+            <span class="form-section-title-icon">📦</span>
+            Line Items
+          </div>
+
+          <div class="items-table-wrap">
+            <table class="items-table">
+              <thead>
+                <tr>
+                  <th>Description</th>
+                  <th>Qty</th>
+                  <th>Price</th>
+                  <th>Amount</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="items-body"></tbody>
+            </table>
+          </div>
+
+          <button class="btn btn-outline btn-sm" id="btn-add-row" style="margin-bottom:var(--space-4)">
+            <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+            Add Item
+          </button>
+
+          <!-- GST Toggle -->
+          <div class="gst-row">
+            <div>
+              <div class="gst-label">GST / Tax</div>
+              <div class="gst-sublabel">Toggle to apply tax to this invoice</div>
+            </div>
+            <div class="gst-input-wrap">
+              <div id="gst-rate-wrap" style="display:flex;align-items:center;gap:8px">
+                <input class="input" id="gst-rate" type="number" min="0" max="100" step="0.5" value="18" placeholder="18" />
+                <span style="font-size:var(--text-sm);color:var(--text-secondary);font-weight:600">%</span>
+              </div>
+              <div class="toggle" id="gst-toggle"></div>
+            </div>
+          </div>
+
+          <!-- Totals -->
+          <div class="invoice-totals">
+            <div class="totals-row">
+              <span class="totals-label">Subtotal</span>
+              <span class="totals-value" id="total-subtotal">$0.00</span>
+            </div>
+            <div class="totals-row" id="gst-total-row" style="display:none">
+              <span class="totals-label">GST (<span id="gst-rate-label">18</span>%)</span>
+              <span class="totals-value" id="total-gst">$0.00</span>
+            </div>
+            <div class="totals-divider"></div>
+            <div class="totals-row totals-row-grand">
+              <span class="totals-label">Total Due</span>
+              <span class="totals-value" id="total-grand">$0.00</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Notes -->
+        <div class="form-section">
+          <div class="form-section-title">
+            <span class="form-section-title-icon">📝</span>
+            Notes
+          </div>
+          <div class="input-group">
+            <label class="input-label">Additional Notes (optional)</label>
+            <textarea class="textarea" id="inv-notes" placeholder="Payment terms, bank details, thank you message…"></textarea>
+          </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="form-actions">
+          <button class="btn btn-outline" id="btn-save">
+            <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4"/></svg>
+            Save Draft
+          </button>
+          <button class="btn btn-primary" id="btn-download">
+            <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+            Download PDF
+          </button>
+        </div>
+
+      </div><!-- /.form-panel -->
+
+      <!-- ── PREVIEW PANEL ────────────────────────────────── -->
+      <div class="preview-panel">
+        <div class="preview-toolbar">
+          <span class="preview-toolbar-title">📄 Live Preview</span>
+          <div style="display:flex;gap:8px;align-items:center">
+            <span class="badge badge-brand">Real-time</span>
+            <button class="btn btn-primary btn-sm" id="btn-download-2">
+              <svg width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+              PDF
+            </button>
+          </div>
+        </div>
+
+        <!-- Invoice Document -->
+        <div class="invoice-doc" id="invoice-doc">
+
+          <!-- Header -->
+          <div class="invoice-doc-header">
+            <div class="invoice-doc-brand">
+              <span class="invoice-doc-brand-name">Invoice<span>Craft</span></span>
+              <span class="invoice-doc-label">Invoice</span>
+            </div>
+            <div class="invoice-doc-meta-grid">
+              <div class="invoice-doc-meta-group">
+                <span class="invoice-doc-meta-label">Invoice Number</span>
+                <span class="invoice-doc-meta-value" id="prev-inv-number">INV-0001</span>
+              </div>
+              <div class="invoice-doc-meta-group">
+                <span class="invoice-doc-meta-label">Issue Date</span>
+                <span class="invoice-doc-meta-value" id="prev-inv-date">—</span>
+              </div>
+              <div class="invoice-doc-meta-group">
+                <span class="invoice-doc-meta-label">From</span>
+                <span class="invoice-doc-meta-value" id="prev-biz-name">Your Business</span>
+              </div>
+              <div class="invoice-doc-meta-group">
+                <span class="invoice-doc-meta-label">Due Date</span>
+                <span class="invoice-doc-meta-value" id="prev-inv-due">—</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Body -->
+          <div class="invoice-doc-body">
+
+            <!-- Parties -->
+            <div class="invoice-doc-parties">
+              <div>
+                <div class="invoice-doc-party-label">From</div>
+                <div class="invoice-doc-party-name" id="prev-biz-name2">Your Business</div>
+                <div class="invoice-doc-party-info">
+                  <span id="prev-biz-addr"></span><br>
+                  <span id="prev-biz-email"></span><br>
+                  <span id="prev-biz-phone"></span>
+                </div>
+              </div>
+              <div>
+                <div class="invoice-doc-party-label">Bill To</div>
+                <div class="invoice-doc-party-name" id="prev-client-name">Client Name</div>
+                <div class="invoice-doc-party-info">
+                  <span id="prev-client-addr"></span><br>
+                  <span id="prev-client-email"></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Items -->
+            <div class="invoice-doc-items">
+              <div class="invoice-doc-items-head">
+                <span>Description</span>
+                <span>Qty</span>
+                <span>Rate</span>
+                <span style="text-align:right">Amount</span>
+              </div>
+              <div id="prev-items">
+                <div class="invoice-doc-item-row">
+                  <div><div class="invoice-doc-item-name">Item</div></div>
+                  <div class="invoice-doc-item-num">1</div>
+                  <div class="invoice-doc-item-num">$0.00</div>
+                  <div class="invoice-doc-item-total">$0.00</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Totals -->
+            <div class="invoice-doc-totals">
+              <div class="invoice-doc-total-row">
+                <span>Subtotal</span>
+                <span id="prev-subtotal">$0.00</span>
+              </div>
+              <div class="invoice-doc-total-row" id="prev-gst-row" style="display:none">
+                <span id="prev-gst-label">GST (18%)</span>
+                <span id="prev-gst">$0.00</span>
+              </div>
+              <div class="invoice-doc-grand-row">
+                <span>Total Due</span>
+                <span id="prev-total">$0.00</span>
+              </div>
+            </div>
+
+            <!-- Notes -->
+            <div class="invoice-doc-notes" id="prev-notes-section">
+              <div class="invoice-doc-notes-label">Notes</div>
+              <div class="invoice-doc-notes-text" id="prev-notes">Thank you for your business!</div>
+            </div>
+
+            <!-- Footer -->
+            <div class="invoice-doc-footer">
+              <span class="invoice-doc-footer-brand">Invoice<span>Craft</span></span>
+              <span class="invoice-doc-footer-status status-draft" id="prev-status">Draft</span>
+            </div>
+
+          </div><!-- /.invoice-doc-body -->
+        </div><!-- /.invoice-doc -->
+      </div><!-- /.preview-panel -->
+
+    </div><!-- /.builder-layout -->
+  </div><!-- /.main-area -->
+</div><!-- /.app-layout -->
+
+<div id="toast-container"></div>
+
+<script src="js/main.js"></script>
+<script src="js/dashboard.js"></script>
+<script src="js/invoice.js"></script>
+</body>
+</html>
